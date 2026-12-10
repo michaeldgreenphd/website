@@ -1,7 +1,13 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "source": "https://www.notbeinggreen.com/feed",
   "posts": [
+    {
+      "title": "Definition of rigor for me and not for thee",
+      "link": "https://www.notbeinggreen.com/p/definition-of-rigor-for-me-and-not",
+      "pubDate": "Thu, 10 Dec 2026 00:02:00 GMT",
+      "description": "Instead of a clear vision for scientific freedom, the NIH offers word salad to justify undermining American science."
+    },
     {
       "title": "Curing all diseases does not mean all people will get care",
       "link": "https://www.notbeinggreen.com/p/curing-all-diseases-does-not-mean",
@@ -25,13 +31,7 @@
       "link": "https://www.notbeinggreen.com/p/the-privilege-to-wait",
       "pubDate": "Wed, 01 Apr 2026 12:27:16 GMT",
       "description": "Academic research has always been a game of delayed gratification. When the system falls, waiting becomes a privilege."
-    },
-    {
-      "title": "The Future of Science Is Built on Trust and Transparency",
-      "link": "https://www.notbeinggreen.com/p/the-future-of-science-is-built-on",
-      "pubDate": "Tue, 03 Mar 2026 13:09:59 GMT",
-      "description": "I asked NIH Director Jay Bhattacharya to be more transparent about what makes a grant a \"DEI activity.\" Instead of answering, he decided to criticize my science without reading it."
     }
   ],
-  "post_count": 21
+  "post_count": 22
 }
