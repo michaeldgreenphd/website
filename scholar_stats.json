@@ -24,11 +24,11 @@
     },
     {
       "year": 2024,
-      "citations": 15
+      "citations": 14
     },
     {
       "year": 2025,
-      "citations": 31
+      "citations": 32
     },
     {
       "year": 2026,
@@ -77,15 +77,15 @@
       "profile_url": "https://scholar.google.com/citations?user=3mxyA2QAAAAJ&hl=en"
     },
     {
-      "name": "Maryam Aziz",
-      "affiliation": "PhD Student, Duke University",
-      "profile_url": "https://scholar.google.com/citations?user=Hz9bOAkAAAAJ&hl=en"
-    },
-    {
       "name": "Ashleigh B. Harlow, PhD, RN",
       "affiliation": "Post-doctoral Research Fellow",
       "profile_url": "https://scholar.google.com/citations?user=KAW_mqoAAAAJ&hl=en"
+    },
+    {
+      "name": "Maryam Aziz",
+      "affiliation": "PhD Student, Duke University",
+      "profile_url": "https://scholar.google.com/citations?user=Hz9bOAkAAAAJ&hl=en"
     }
   ],
-  "updated": "2026-12-14"
+  "updated": "2026-12-16"
 }
