@@ -41,9 +41,9 @@ twice-daily GitHub Action refreshes and renders into `index.html`.
    `cv/Michael%20Green` and update both:
 
    ```html
-   <a href="cv/Michael%20Green%20June%202026%20CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+   <a href="cv/Michael%20Green%20December%202026%20CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
    …
-   … is in the <a href="cv/Michael%20Green%20June%202026%20CV.pdf" target="_blank" rel="noopener noreferrer">full CV (PDF)</a>.
+   … is in the <a href="cv/Michael%20Green%20December%202026%20CV.pdf" target="_blank" rel="noopener noreferrer">full CV (PDF)</a>.
    ```
 
    Spaces in the filename are written as `%20` in the link.
