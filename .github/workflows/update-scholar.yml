@@ -21,6 +21,7 @@ on:
       - 'scripts/fetch_substack.py'
       - 'scripts/fetch_orcid.py'
       - 'scripts/render_snapshot.py'
+      - 'scripts/plants.py'
       - 'scripts/stage_data.py'
 
 # Read-only by default; only the publish job below can write.
