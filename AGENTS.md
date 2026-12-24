@@ -65,13 +65,15 @@ Pushing to `main` deploys within a couple of minutes.
 - **Never hand-edit the generated blocks in `index.html`** — everything
   between `<!-- data:NAME -->` and `<!-- /data:NAME -->` (citation metrics
   with their sparkline, the citations table, recent posts, the publication
-  list, the ORCID date, the media and CV tallies) — nor
+  list, the publication vine and the small leaves under each research area,
+  the blog's fern, the ORCID date, the media, blog and CV tallies) — nor
   `scholar_stats.json`, `substack_posts.json`, `orcid_works.json`, or
   `citations_over_time*.png`. Change `scripts/render_snapshot.py` or the
   fetch scripts instead, then run the renderer; a second run must print
   "unchanged".
-- Keep the homepage flat and quiet: no entrance or scroll animations, no
-  cards or pill tags, no third-party scripts, no web-font CDN. Green
+- Keep the homepage flat and quiet: no entrance or scroll animations (the
+  stem under the sticky bar only switches leaves between outlined and solid),
+  no cards or pill tags, no third-party scripts, no web-font CDN. Green
   (`--ink`) is the only accent. No page on the site loads a web-font CDN:
   `faq.html` and `published-manuscripts.html` take the same self-hosted
   faces from `theme.css`.
@@ -85,8 +87,11 @@ Pushing to `main` deploys within a couple of minutes.
   the top of the CV section); update both when a new PDF is uploaded, and
   update `cv_counts.json` (publications, first- and senior-author
   publications, invited talks, conference panels, sessions moderated)
-  from the same CV. That file is the one hand-edited JSON; the renderer
-  draws it into the CV tally under the Curriculum Vitae heading, and its
+  and `papers.json` (papers under review or accepted, and the research
+  areas each paper belongs to) from the same CV. Those two are the
+  hand-edited JSON files. In `papers.json` an entry under review carries no
+  journal name and no revision status. From `cv_counts.json` the renderer
+  draws the CV tally under the Curriculum Vitae heading, and its
   `career_stages` (PhD 2021–2025, postdoc from 2026, open-ended so the year
   count advances by itself) into the stage column of the citations table.
   Change a stage there when a role changes.
@@ -123,8 +128,21 @@ adversarial review) and decided. Reopen one only if the owner asks.
   empty or zero payload is the right guard, and it fails loudly.
 - **The tabbed site, hero action buttons, and heritage background pattern
   are retired for good.** The last tabbed version is at commit `60bd128`
-  (`tabbed-site.html`); the vine border around the headshot is the one
-  decorative element kept.
+  (`tabbed-site.html`); the vine border around the headshot was kept.
+- **One plant runs through the page (2026-12, the owner's request).** The
+  headshot's vine border, the stem under the sticky bar, the publication
+  vine and the blog's fern share one set of shapes and the one green. Each
+  of the last three says something (where you are, one leaf per paper, one
+  leaflet per post). Do not add plants that only decorate.
+- **The homepage was cut to about a third of its words (2026-12, the owner's
+  request)** by cutting, moving and folding his own sentences. What was left
+  out (biography, award descriptions, paper lists under each research area)
+  is in the CV, on the vine or in git history at `12d0857`. Do not restore
+  it, and do not summarise it in new words.
+- **The three buildings over the CV's training stops** (Dartmouth Hall, Duke
+  Chapel, the 1889 Johns Hopkins Hospital building) are original drawings
+  made from the buildings' proportions. School logos, seals and mascots
+  belong to the schools and stay off the page.
 - **Curated content is hand-picked and never regenerated from data**: the
   co-author line (seven names, chosen by the owner), "Select Service and
   Awards", "Select Media Appearances", and the omission of conference
@@ -133,11 +151,13 @@ adversarial review) and decided. Reopen one only if the owner asks.
   "Select Media Appearances" (`ul#media-appearances`) carries a
   `data-kind` of `podcast`, `news`, `blog` (a guest post on someone else's
   blog) or `talk`; the renderer counts those into the media tally under the
-  Media heading, with the owner's own posts on Not Being Green counted
-  automatically on a separate line below.
-- **Publications sit at the bottom of the page and stay collapsed**; the
-  section order (about, research, for fun, cv, media, contact,
-  publications) is the owner's.
+  Media heading. The owner's own posts on Not Being Green are counted
+  automatically in the blog section. The six highlights in `ul.picks` above
+  the folded list, the photos, and the four awards kept on the page are
+  hand-picked too.
+- **The section order (about, research, publications, for fun, cv, media,
+  blog, contact) is the owner's**, changed 2026-12. The full publication
+  list stays collapsed, below the citations table and the vine.
 
 ## Design system facts
 
@@ -165,12 +185,18 @@ DOI printed after its title) and holds no colour values of its own.
 | `--tint`   | `rgba(30, 91, 64, 0.06)` | `rgba(79, 183, 132, 0.12)` | faint green wash: row separators in `ul.rows` |
 
 These seven are the complete set of **theme tokens**; the only other custom
-properties are the three font stacks (`--serif`, `--sans`, `--mono`). Three
-functional colours in `index.html` deliberately sit outside the tokens and
+properties are the three font stacks (`--serif`, `--sans`, `--mono`) and
+the blog's own. `#blog` is the page's one solid band: on screen it gives the
+theme tokens its own values (white and pale green on `--band`, the light
+`--ink`) plus `--fern` and `--fern-new`, so everything inside it keeps using
+the ordinary tokens. Its dark values sit in the two dark blocks with the
+rest, and on paper it falls back to the page's tokens. Three functional
+colours in `index.html` deliberately sit outside the tokens and
 are not to be flagged or "tokenised": `::selection` uses a fixed
 `rgba(62, 158, 108, 0.28)` highlight in both themes; the Substack
-`.embed-frame` keeps `background: #fff` (see below); and the `#000` in the
-sticky bar's `mask-image` gradient is an alpha mask, not a rendered colour.
+`.embed-frame` keeps `background: #fff` (see below); and
+`images/not-being-green.png`, the blog's logo, is white, shown as is on the
+band and inverted in print.
 Derived values via `color-mix()` on a token are fine. `theme.css` (the two
 secondary pages only) uses its own `--color-*` names for the same values.
 
@@ -202,9 +228,11 @@ secondary pages only) uses its own `--color-*` names for the same values.
   iframe keeps `background: #fff` (its form text would vanish on the dark
   page); the Spotify iframe is transparent and borderless and drops to
   152px on phones (its compact card); `color-scheme` is never declared (it
-  paints an opaque canvas behind both iframes); on phones the sticky bar's
-  link row scrolls sideways with a fade as the cue (wrapping is the
-  fallback if the owner dislikes it); photos are dimmed to 88% brightness
+  paints an opaque canvas behind both iframes); below 48rem the sticky bar's
+  links fold behind a "menu" button; the leaves of `.nav-stem` are
+  `aria-hidden` because the links above them go to the same places; a tap on
+  the publication vine picks a leaf and never opens it (the title below is
+  the link); photos are dimmed to 88% brightness
   in dark mode; the publications' year labels hang in the left rail only
   at viewports of 64rem and up.
 
@@ -223,6 +251,8 @@ secondary pages only) uses its own `--color-*` names for the same values.
   has a `timeout-minutes` and `continue-on-error: true`; dependencies stay
   pinned with hashes; a new script appears in `on.push.paths`; no tags or
   releases are created from CI.
+- The page must still read without scripts: every folded, hidden or switched
+  part is hidden by the script, not in the markup.
 - Accessibility and mobile: heading order, link text that names its
   destination, tap targets in the sticky bar, contrast of `--muted` text on
   both backgrounds, `scroll-padding-top` clearance under the sticky bar.

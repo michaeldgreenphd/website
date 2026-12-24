@@ -13,29 +13,59 @@ only in the closing "Getting in touch" block at the end of `faq.html`.
 
 | Section (anchor)      | What to change there                                       |
 |-----------------------|------------------------------------------------------------|
-| `#about`              | the three bio paragraphs                                    |
-| `#research`           | research areas, their blurbs, and project links             |
+| `#about`              | the two bio paragraphs                                      |
+| `#research`           | research areas, their blurbs, and the two projects with their figures |
+| `#publications`       | the co-author line and intro sentence — the numbers, vine and list are generated |
 | `#fun`                | photos, playlist, podcasts                                   |
-| `#cv`                 | position, education, expertise, select service and awards   |
-| `#media`              | Substack blurb, select media appearances                    |
+| `#cv`                 | the three training stops, expertise, select service and awards |
+| `#media`              | photos, six highlights, and the full list of appearances     |
+| `#blog`               | logo and blurb — the post count, fern and recent posts are generated |
 | `#contact`            | Signal, social links, collaboration interests (email: see `faq.html`) |
-| `#publications`       | intro sentence only — the list itself is generated         |
 | masthead              | name, role line, intro sentence, header link row            |
 
 **Do not hand-edit the blocks between `<!-- data:… -->` and `<!-- /data:… -->`
 markers** (citation metrics and their sparkline, the citations table,
-recent posts, the publication list, the ORCID "updated" date, the media and
-CV tallies).
+the publication vine, the small leaves under each research area, the
+publication list, the ORCID "updated" date, recent posts, the fern, the
+media, blog and CV tallies).
 `scripts/render_snapshot.py` regenerates them from the JSON data files and
 would overwrite any manual change. To change how they look, edit that script.
 
-**Adding a media appearance.** Copy an existing entry in "Select Media
-Appearances", keep the list newest first, and set its `data-kind` to
+**The publication vine.** Each leaf is one paper. ORCID supplies the
+published ones by itself. `papers.json` holds what ORCID can't know, and you
+edit it by hand when your CV changes:
+
+- `under_review`: a bud each. Add `"preprint"` with its DOI if there is one,
+  and leave the journal out.
+- `accepted`: a half-filled leaf marked "Accepted". When a paper is accepted,
+  move its entry here from `under_review` and give it a `"year"`.
+- `published_areas`: which research areas a published paper belongs to, by
+  DOI. An empty list means none.
+- `published_not_on_orcid`: published papers ORCID doesn't list yet.
+- `published_preprints`: preprints whose paper is out, so each paper shows
+  once.
+
+When ORCID lists a paper that is still in `under_review` or `accepted` under
+the same title, the leaf takes over and the workflow run prints a reminder to
+delete the entry. If the title changed on the way, delete it yourself, or the
+paper shows twice. The areas are `ai`, `discrimination`, `trials` and
+`social`. A typo in the file leaves the old vine in place and adds a warning
+to the run.
+
+**The two project figures.** The Patient Words sentence and the Civic Sample
+chart are typed into `index.html` by hand, drawing and numbers alike, and do
+not update by themselves. The chart prints the date of its data. Their
+numbers are in the script at the end of the file (`WORDS` and `REPORTING`).
+
+**Adding a media appearance.** Copy an existing entry in the full list
+(`ul#media-appearances`), keep the list newest first, and set its `data-kind` to
 `podcast`, `news`, `blog` (a guest post on someone else's blog) or `talk`.
-Your own Not Being Green posts are not listed there: their count, on its
-own line under the appearances, updates by itself from the blog. The counts under the "Media & Writing"
+Your own Not Being Green posts are not listed there: their count, the fern
+and the recent posts in the blog section update by themselves. The six
+highlights above the list (`ul.picks`) are picked by hand. The counts under the "Media & Writing"
 heading come from those tags: they update at the next twice-daily data
 refresh, or straight away if you run `python scripts/render_snapshot.py`.
+On the page each count also opens the full list at that kind.
 
 **Updating the CV counts.** The numbers under the "Curriculum Vitae" heading
 come from `cv_counts.json`. When you upload a new CV, edit the counts (and,
@@ -48,7 +78,8 @@ of the citations table ("PhD year 1" … "postdoc year 1"); a stage with no
 
 **Printing.** Printing the homepage, or saving it as a PDF from the print
 dialog, gives a plain paper layout: light colours, no sticky bar or embeds,
-and the publication list open with each DOI printed after its title. On an
+and the folded lists open, with each publication's DOI printed after its
+title. On an
 iPhone use Share → Print (Share → PDF skips the print layout).
 
 When your role changes, update the masthead role line **and** the
@@ -97,7 +128,8 @@ website/
 ├── _config.yml                 # Keeps the Markdown notes and scripts/ off the published site
 ├── fonts/                      # Self-hosted Fraunces, DM Sans, IBM Plex Mono
 ├── images/, cv/, manuscripts/  # Assets (see docs/UPLOADING_FILES_GUIDE.md)
-├── scripts/                    # Data pipeline (fetch_*.py, stage_data.py, render_snapshot.py)
+├── scripts/                    # Data pipeline (fetch_*.py, stage_data.py, render_snapshot.py, plants.py)
+├── cv_counts.json, papers.json # Edited by hand from the CV
 ├── .github/workflows/          # Twice-daily data refresh
 ├── .github/dependabot.yml      # Weekly PR to update the pinned workflow actions
 ├── scholar_stats.json, substack_posts.json, orcid_works.json,

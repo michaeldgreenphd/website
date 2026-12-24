@@ -13,7 +13,7 @@ two-skeptic verification, plus follow-up discussion.
 
 - **Descriptive link text (A4).** In `index.html`: the Guardian item's
   "Full speech link *here*" → "watch the full speech on YouTube" (also
-  fixes the missing "a" in that sentence); the publications intro's
+  fixes the missing "a" in that sentence); the publications section's
   "collected *on this page*" → "PDFs of all published manuscripts are
   collected on a separate page" with the link on the noun phrase.
 - **Page title with discipline.** `<title>` is just the name; "Michael D.
@@ -38,6 +38,12 @@ two-skeptic verification, plus follow-up discussion.
   on the Research tab"). Fold what is still true into `scripts/AGENTS.md`
   and `.github/workflows/AGENTS.md`, delete it, and update the pointers in
   `README.md` and `scripts/fetch_scholar.py`.
+
+- **Refresh the Civic Sample chart by itself.** The four lines in the
+  research section are typed in with the date of their data (December 20,
+  2026). Civic Sample's repository rebuilds its data weekly, so the renderer
+  could read a small counts file published there. Until then, refresh the
+  drawing, `REPORTING` and the date together.
 
 - **Retire the PNG citations chart.** Since 2026-11 the page shows the
   citations as a sparkline and an HTML table, so `citations_over_time*.png`

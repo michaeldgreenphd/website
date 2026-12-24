@@ -13,5 +13,12 @@ Read together with the root `AGENTS.md`.
   `city-2` at their old size, because no larger original exists (the
   `film 2.jpg` at `60bd128` is a different photo). A replacement photo
   should be about twice its displayed width (640px covers every slot).
+- `talk-hopkins`, `poster-aha`, `thesis-dartmouth` (under the introduction),
+  `stat-summit` and `panel` (media) are crops of photos the owner sent, about
+  twice their displayed width and without EXIF. The poster crop leaves out an
+  old email address and a QR code; the panel crop leaves out other speakers.
+- `not-being-green.png` is the blog's logo in white on a transparent ground,
+  captured from the blog's own welcome page. Replace it with the owner's
+  original file if one turns up, keeping it white.
 - New files use lowercase-hyphenated names. Existing names with spaces stay
   as they are and are referenced with `%20`.
