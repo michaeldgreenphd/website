@@ -128,9 +128,10 @@ adversarial review) and decided. Reopen one only if the owner asks.
   empty or zero payload is the right guard, and it fails loudly.
 - **The tabbed site, hero action buttons, and heritage background pattern
   are retired for good.** The last tabbed version is at commit `60bd128`
-  (`tabbed-site.html`); the vine border around the headshot was kept.
+  (`tabbed-site.html`); the vine around the headshot was kept,
+  and redrawn in 2026-12 as one growing vine in place of a closed frame.
 - **One plant runs through the page (2026-12, the owner's request).** The
-  headshot's vine border, the stem under the sticky bar, the publication
+  headshot's vine, the stem under the sticky bar, the publication
   vine and the blog's fern share one set of shapes and the one green. Each
   of the last three says something (where you are, one leaf per paper, one
   leaflet per post). Do not add plants that only decorate.
