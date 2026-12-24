@@ -14,15 +14,22 @@ Marked regions in index.html (each pair must appear exactly once):
     <!-- data:chart -->          citations-per-year table with inline bars
     <!-- data:posts -->          five most recent Substack posts
     <!-- data:pubs -->           publication list (summary + year groups)
+    <!-- data:vine -->           publication vine: one leaf per paper, buds under review
+    <!-- data:area-ai -->        small leaves under a research area, one marker pair per
+                                 key in papers.json's research_areas
     <!-- data:orcid-updated -->  "updated <Month Year>" stamp
     <!-- data:media-tally -->    counts of the hand-curated media list by kind
+    <!-- data:blog-tally -->     number of posts on Not Being Green
+    <!-- data:fern -->           the blog's fern, one leaflet per post
     <!-- data:cv-tally -->       counts from the CV (cv_counts.json)
 
 The media tally is the one block not drawn from a data file: it counts the
 data-kind attribute of each entry in the curated <ul id="media-appearances">
 in index.html itself, so tagging a new entry is all it takes to update it.
-The CV tally comes from cv_counts.json, which the owner edits by hand from
-the CV; a mistake there warns and leaves that block alone.
+The CV tally comes from cv_counts.json, and the vine from ORCID plus
+papers.json (papers under review, and which research area each paper belongs
+to). The owner edits both files by hand from the CV; a mistake in one warns
+and leaves its blocks alone.
 
 Deterministic: unchanged data produces no diff, so the workflow's commit
 step stays quiet. Exits non-zero with a ::error:: line if a marker is
@@ -40,6 +47,8 @@ from datetime import datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
+import plants
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 INDEX_PATH = REPO_ROOT / "index.html"
 SCHOLAR_PATH = REPO_ROOT / "scholar_stats.json"
@@ -47,6 +56,8 @@ SUBSTACK_PATH = REPO_ROOT / "substack_posts.json"
 ORCID_PATH = REPO_ROOT / "orcid_works.json"
 # Hand-maintained from the owner's CV (not fetched): update it with each new CV
 CV_COUNTS_PATH = REPO_ROOT / "cv_counts.json"
+# Hand-maintained too: papers under review or accepted, and research areas
+PAPERS_PATH = REPO_ROOT / "papers.json"
 
 MAX_POSTS = 5
 # Kinds a curated media entry can carry (data-kind="..."), in display order,
@@ -58,7 +69,7 @@ MEDIA_KINDS = {
     "talk": ("talk or panel", "talks & panels"),
 }
 MEDIA_TOTAL_LABEL = "appearances on record"
-# The owner's own blog, counted apart from the appearances above it
+# The owner's own blog, counted in its own section
 PERSONAL_BLOG = ("personal blog post on", "personal blog posts on", "Not Being Green",
                  "https://www.notbeinggreen.com")
 # Editorial choice: conference abstracts and posters stay on ORCID, not on
@@ -139,7 +150,7 @@ def dicts(value):
 # The homepage's desktop layout (index.html, @media (min-width: 64rem)) styles
 # these blocks by class name (.metrics, .spark, table.cite-table, .pub-year,
 # .year-label, ul.pubs) and by where index.html places them: p.metrics and
-# table.cite-table sit in the research section's .section-body, the posts inside
+# table.cite-table sit in the publications section's .section-body, the posts inside
 # ul#recent-posts, the publications inside details.pubs-fold. Keep the wrappers
 # and class names below as they are.
 
@@ -350,14 +361,13 @@ def personal_blog_count(feed):
     count = feed.get("post_count")
     if isinstance(count, bool) or not isinstance(count, int) or count < 1:
         print("::warning::render_snapshot: substack_posts.json has no usable post_count; "
-              "the personal blog line is left out of the media tally")
+              "the blog's post count and fern are left out")
         return None
     return count
 
 
-def render_media_tally(doc, feed):
-    """Count the curated media list by data-kind (the list lives in index.html),
-    then, as its own group, the posts on the owner's blog."""
+def render_media_tally(doc):
+    """Count the curated media list by data-kind (the list lives in index.html)."""
     opener = '<ul class="rows" id="media-appearances">'
     if doc.count(opener) != 1:
         raise RenderError("the curated list ul#media-appearances is missing or duplicated in index.html")
@@ -376,14 +386,142 @@ def render_media_tally(doc, feed):
             for k, (one, several) in MEDIA_KINDS.items() if counts[k]]
     if not rows:
         raise RenderError("the curated media list has no tagged entries")
-    block = render_tally("Select media appearances by kind",
-                         (sum(counts.values()), MEDIA_TOTAL_LABEL), rows)
-    own = personal_blog_count(feed)
-    if own is not None:
-        one, several, name, url = PERSONAL_BLOG
-        block += "\n" + render_tally("Personal blog", None,
-                                     [(own, one if own == 1 else several)], (name, url))
-    return block
+    return render_tally("Select media appearances by kind",
+                        (sum(counts.values()), MEDIA_TOTAL_LABEL), rows)
+
+
+def render_blog_tally(count):
+    if count is None:
+        return ""
+    one, several, name, url = PERSONAL_BLOG
+    return render_tally("Personal blog", None, [(count, one if count == 1 else several)], (name, url))
+
+
+# --- The publication vine -----------------------------------------------------
+
+
+def doi_of(value):
+    """'10.1000/x' (lower case) from a DOI or a doi.org address, else ''."""
+    match = re.search(r"\b(10\.\d{4,9}/\S+)$", str(value or "").strip())
+    return match.group(1).lower() if match else ""
+
+
+def doi_url(value):
+    doi = doi_of(value)
+    return f"https://doi.org/{doi}" if doi else ""
+
+
+def same_title(value):
+    return re.sub(r"\W+", "", html.unescape(TAG_RE.sub("", str(value or ""))).lower())
+
+
+def load_papers():
+    """papers.json, checked, or None (with a warning) if unusable.
+
+    Returns the area names in order, and the file's lists with each entry's
+    area keys turned into positions in that order.
+    """
+    try:
+        data = json.loads(PAPERS_PATH.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("the file is not a JSON object")
+        areas = data.get("research_areas")
+        if not isinstance(areas, dict) or not areas or not all(
+                re.fullmatch(r"[a-z-]+", k) and isinstance(v, str) and v.strip() for k, v in areas.items()):
+            raise ValueError("research_areas must map short lower-case keys to names")
+        keys = list(areas)
+
+        def places(value, where):
+            if not isinstance(value, list) or any(k not in keys for k in value):
+                raise ValueError(f"{where}: areas must be a list of {', '.join(keys)}")
+            return [i for i, k in enumerate(keys) if k in value]
+
+        def entries(name, needs=()):
+            found = data.get(name, [])
+            if not isinstance(found, list):
+                raise ValueError(f"{name} must be a list")
+            out = []
+            for i, entry in enumerate(found):
+                where = f"{name}[{i}]"
+                if not isinstance(entry, dict) or not clean(entry.get("title")):
+                    raise ValueError(f"{where} needs a title")
+                if "year" in needs and (isinstance(entry.get("year"), bool) or not isinstance(entry.get("year"), int)):
+                    raise ValueError(f"{where} needs a whole-number year")
+                for field in ("doi", "preprint"):
+                    if entry.get(field) and not doi_of(entry[field]):
+                        raise ValueError(f"{where}: {field} is not a DOI")
+                out.append({**entry, "areas": places(entry.get("areas", []), where)})
+            return out
+
+        by_doi, preprints = data.get("published_areas", {}), data.get("published_preprints", {})
+        if not isinstance(by_doi, dict) or not isinstance(preprints, dict):
+            raise ValueError("published_areas and published_preprints must be objects")
+        return {
+            "keys": keys,
+            "names": [clean(v) for v in areas.values()],
+            "by_doi": {doi_of(d): places(v, f"published_areas {d}") for d, v in by_doi.items()},
+            "preprints": {doi_of(d) for d in preprints},
+            "under_review": entries("under_review"),
+            "accepted": entries("accepted", needs=("year",)),
+            "not_on_orcid": entries("published_not_on_orcid", needs=("year",)),
+        }
+    except (OSError, ValueError, TypeError, RecursionError) as err:
+        print(f"::warning::render_snapshot: papers.json is unusable, publication vine left as is: {err}")
+        return None
+
+
+def vine_papers(orcid, papers):
+    """Every paper once, oldest year first, with those under review last.
+
+    ORCID supplies the published papers and papers.json the rest. A preprint
+    never gets its own leaf: its paper is already a bud or a leaf. Anything
+    the two files disagree on is reported as a warning and settled in
+    ORCID's favour, so a new ORCID entry can never stop the data refresh.
+    """
+    def warn(message):
+        print(f"::warning::render_snapshot: {message}")
+
+    def paper(kind, title, year, areas, url="", note=""):
+        return {"kind": kind, "title": clean(title), "href": safe_url(url),
+                "when": str(year) if year else "Under review", "note": note, "year": year, "areas": areas}
+
+    placed = papers["preprints"] | {doi_of(p.get("preprint")) for p in papers["under_review"]}
+    out, dois, titles = [], set(), set()
+    for work in reversed(dicts(orcid.get("works"))):
+        kind = str(work.get("type") or "").strip().lower()
+        if not work.get("title") or kind in OMITTED_TYPES:
+            continue
+        doi = doi_of(work.get("url"))
+        if kind == "preprint":
+            if doi not in placed:
+                warn(f"preprint not in papers.json, left off the vine: {clean(work['title'])}")
+            continue
+        try:
+            year = int(str(work.get("year") or "").strip())
+        except ValueError:
+            continue  # an undated work has no place on a vine drawn by year
+        if doi not in papers["by_doi"]:
+            warn(f"no research area in papers.json for {doi or 'a work without a DOI'}: {clean(work['title'])}")
+        out.append(paper("leaf", work["title"], year, papers["by_doi"].get(doi, []),
+                         work.get("url"), venue_for(work)))
+        dois.add(doi)
+        titles.add(same_title(work["title"]))
+    for entry in papers["not_on_orcid"]:
+        if (doi_of(entry.get("doi")) or None) in dois or same_title(entry["title"]) in titles:
+            warn(f"now on ORCID, remove it from papers.json: {clean(entry['title'])}")
+            continue
+        out.append(paper("leaf", entry["title"], entry["year"], entry["areas"],
+                         doi_url(entry.get("doi")), clean(entry.get("journal"))))
+    for kind, name in (("opening", "accepted"), ("bud", "under_review")):
+        for entry in papers[name]:
+            if same_title(entry["title"]) in titles:
+                warn(f"published on ORCID, remove it from papers.json's {name}: {clean(entry['title'])}")
+            elif kind == "opening":
+                out.append(paper(kind, entry["title"], entry["year"], entry["areas"], note="Accepted"))
+            else:
+                preprint = doi_url(entry.get("preprint"))
+                out.append(paper(kind, entry["title"], None, entry["areas"], preprint, "Preprint" if preprint else ""))
+    return out
 
 
 def cv_count(entry, where):
@@ -485,7 +623,20 @@ def main():
     doc = splice(doc, "posts", render_posts(substack))
     doc = splice(doc, "pubs", render_pubs(orcid))
     doc = splice(doc, "orcid-updated", orcid_updated, inline=True)
-    doc = splice(doc, "media-tally", render_media_tally(doc, substack))
+    doc = splice(doc, "media-tally", render_media_tally(doc))
+    post_count = personal_blog_count(substack)
+    doc = splice(doc, "blog-tally", render_blog_tally(post_count))
+    shown = min(MAX_POSTS, len([p for p in dicts(substack.get("posts")) if p.get("title")]))
+    doc = splice(doc, "fern", plants.fern(post_count, shown) if post_count else "")
+    papers = load_papers()
+    listed = vine_papers(orcid, papers) if papers else []
+    if any(p["kind"] == "leaf" for p in listed):
+        doc = splice(doc, "vine", plants.vine(listed, papers["names"]))
+        for i, key in enumerate(papers["keys"]):
+            if f"<!-- data:area-{key} -->" not in doc:
+                print(f"::warning::render_snapshot: papers.json area '{key}' has no data:area-{key} marker in index.html")
+                continue
+            doc = splice(doc, f"area-{key}", plants.area_leaves(i, [p for p in listed if i in p["areas"]]))
     cv_tally = render_cv_tally()
     if cv_tally is not None:
         doc = splice(doc, "cv-tally", cv_tally)

@@ -1,0 +1,102 @@
+{
+  "_about": "Edited by hand, beside ORCID. See 'The publication vine' in README.md.",
+  "research_areas": {
+    "ai": "Artificial Intelligence and the Culture of Medicine",
+    "discrimination": "Healthcare Discrimination",
+    "trials": "Diversity and Representation in Clinical Trials",
+    "social": "Social Determinants of Health and Cardiovascular Disease"
+  },
+  "published_areas": {
+    "10.1016/j.athoracsur.2020.06.059": [],
+    "10.1016/j.ahj.2023.01.001": ["trials"],
+    "10.1001/jamanetworkopen.2023.44707": ["social"],
+    "10.1037/sah0000524": ["social"],
+    "10.1161/CIRCOUTCOMES.124.011141": ["social"],
+    "10.1371/journal.pmen.0000208": ["social"],
+    "10.1371/journal.pone.0318419": ["social"],
+    "10.1177/23733799251360069": [],
+    "10.1136/bmj.r2133": [],
+    "10.1016/j.jacadv.2025.102103": ["social"],
+    "10.1007/s11606-025-09796-w": ["discrimination"],
+    "10.1136/bmjoq-2025-003801": ["trials"],
+    "10.1161/ATVBAHA.125.324125": ["social"],
+    "10.1093/jamiaopen/ooag081": ["ai"],
+    "10.1161/CIRCOUTCOMES.125.012661": ["discrimination", "social"],
+    "10.35844/001c.161890": [],
+    "10.1038/s44528-026-00018-1": ["ai"],
+    "10.1093/gerona/glag233": ["social"],
+    "10.1161/JAHA.125.043751": ["social"],
+    "10.1007/s40615-025-02602-7": ["discrimination"]
+  },
+  "under_review": [
+    {
+      "title": "Travel time to Specialty Care and Risk of Death for Children with Congenital Heart Disease",
+      "areas": ["social"]
+    },
+    {
+      "title": "Measurement of healthcare discrimination and its impact on health inequities: A systematic review protocol",
+      "preprint": "10.1101/2024.12.18.24319227",
+      "areas": ["discrimination"]
+    },
+    {
+      "title": "Measurement of healthcare discrimination and its impact on health inequities: A systematic review",
+      "areas": ["discrimination"]
+    },
+    {
+      "title": "Interconnected Drivers of Patient Trust and Lack of Trust in a Health Care System: Qualitative Results from Project ENTRUST Survey",
+      "areas": []
+    },
+    {
+      "title": "Genetics in Context: Social Factors Modify Polygenic Risk Across Multiple Cardiometabolic Diseases",
+      "preprint": "10.64898/2026.10.27.26366625",
+      "areas": ["social"]
+    },
+    {
+      "title": "Correct but Unsafe: Conversational AI Safety in a Case of Hazardous Lamotrigine Dosing Following ChatGPT Advice",
+      "areas": ["ai"]
+    },
+    {
+      "title": "Socioeconomic Status and Estimated 10-Year Risk of Atherosclerotic Cardiovascular Disease",
+      "areas": ["social"]
+    },
+    {
+      "title": "Socioeconomic Differences in Hospitalizations Over Time in U.S. Older Adults Diagnosed with Heart Failure",
+      "areas": ["social"]
+    },
+    {
+      "title": "Association between Discrimination in Healthcare and Doctor Visits Over Time",
+      "preprint": "10.1101/2025.04.14.25325800",
+      "areas": ["discrimination"]
+    },
+    {
+      "title": "Sex and Gender Reporting and Female Participation Relative to Disease Burden in ClinicalTrials.gov",
+      "preprint": "10.64898/2026.11.14.26368113",
+      "areas": ["trials"]
+    },
+    {
+      "title": "Discrimination in healthcare and cognitive impairment or dementia",
+      "areas": ["discrimination"]
+    }
+  ],
+  "accepted": [
+    {
+      "title": "Community Trust in Health Care and Medical Research: Insights from Project ENTRUST Survey",
+      "year": 2026,
+      "areas": []
+    }
+  ],
+  "published_not_on_orcid": [
+    {
+      "title": "Racial and ethnic disparities in longitudinal trajectories of hospitalizations in patients diagnosed with heart failure",
+      "year": 2025,
+      "journal": "American Heart Journal",
+      "doi": "10.1016/j.ahj.2025.04.006",
+      "areas": ["social"]
+    }
+  ],
+  "published_preprints": {
+    "10.21203/rs.3.rs-6507515/v1": "10.1007/s11606-025-09796-w",
+    "10.1101/2025.07.21.25331865": "10.1136/bmjoq-2025-003801",
+    "10.1101/2025.09.02.25334565": "10.1038/s44528-026-00018-1"
+  }
+}

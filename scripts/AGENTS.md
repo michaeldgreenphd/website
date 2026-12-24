@@ -1,6 +1,6 @@
 # scripts/ — the data pipeline
 
-Read together with the root `AGENTS.md`. These five scripts are run by
+Read together with the root `AGENTS.md`. These scripts are run by
 `.github/workflows/update-scholar.yml`; its schedule, pins and commit step
 are described in `.github/workflows/AGENTS.md`.
 
@@ -41,18 +41,26 @@ are described in `.github/workflows/AGENTS.md`.
   `<!-- data:NAME -->` markers in `index.html`. It is deterministic — no
   timestamps, no run-dependent ordering — and a second run on unchanged
   data prints "index.html data blocks unchanged." It omits works typed
-  `conference-abstract` and `conference-poster` on purpose. Two blocks
-  are drawn mostly from hand-kept sources, and both are built by the
-  shared `render_tally()` so they look alike. `media-tally` counts the
+  `conference-abstract` and `conference-poster` on purpose. Three tallies
+  are built by the shared `render_tally()` so they look alike. `media-tally` counts the
   `data-kind` of each entry in the hand-curated `ul#media-appearances` in
   `index.html` itself; an entry without a known kind prints a
-  `::warning::` and is left out of the count. Below it, as its own group,
-  `media-tally` shows `post_count` from `substack_posts.json` as "personal
-  blog posts on Not Being Green" (linked); a missing count prints a
-  `::warning::` and leaves that line out. `cv-tally` reads the
+  `::warning::` and is left out of the count. `blog-tally` shows
+  `post_count` from `substack_posts.json` as "personal blog posts on Not
+  Being Green" (linked), and `fern` draws one leaflet per post; a missing
+  count prints a `::warning::` and leaves both out. `cv-tally` reads the
   owner's hand-edited `cv_counts.json`; if that file is malformed the run
   prints a `::warning::` and leaves the block as it was. Neither fails the
   data refresh.
+- The publication vine (`vine`, and `area-KEY` for the leaves under each
+  research area) joins `orcid_works.json` with the owner's hand-edited
+  `papers.json`. Every paper appears once: `vine_papers()` leaves preprints
+  off, because their paper is already a bud or a leaf. Nothing in either
+  file can stop the refresh: an unusable `papers.json` warns and leaves the
+  vine as it was; a new ORCID paper without an area, a preprint
+  `papers.json` doesn't know, or an entry ORCID has caught up with each
+  print a `::warning::` that says what to edit. `plants.py` only draws; it
+  is given strings that are already escaped.
 - The citations draw from `scholar_stats.json` twice: `render_metrics()`
   sets a word-sized SVG sparkline inside the metrics line, and
   `render_chart()` writes a table of years with inline bars on one
