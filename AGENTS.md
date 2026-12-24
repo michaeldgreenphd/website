@@ -190,11 +190,10 @@ the blog's own. `#blog` is the page's one solid band: on screen it gives the
 theme tokens its own values (white and pale green on `--band`, the light
 `--ink`) plus `--fern` and `--fern-new`, so everything inside it keeps using
 the ordinary tokens. Its dark values sit in the two dark blocks with the
-rest, and on paper it falls back to the page's tokens. Three functional
+rest, and on paper it falls back to the page's tokens. Two functional
 colours in `index.html` deliberately sit outside the tokens and
 are not to be flagged or "tokenised": `::selection` uses a fixed
-`rgba(62, 158, 108, 0.28)` highlight in both themes; the Substack
-`.embed-frame` keeps `background: #fff` (see below); and
+`rgba(62, 158, 108, 0.28)` highlight in both themes; and
 `images/not-being-green.png`, the blog's logo, is white, shown as is on the
 band and inverted in print.
 Derived values via `color-mix()` on a token are fine. `theme.css` (the two
@@ -224,11 +223,12 @@ secondary pages only) uses its own `--color-*` names for the same values.
   citations table capped at 34rem. Every section is exactly those two
   children; new content goes inside `.section-body`. The running head joins the same
   grid from 70rem, where its link row fits on one line.
-- **Deliberate things that look like bugs — leave them**: the Substack
-  iframe keeps `background: #fff` (its form text would vanish on the dark
-  page); the Spotify iframe is transparent and borderless and drops to
+- **Deliberate things that look like bugs — leave them**: the blog's
+  subscribe button is a link, not Substack's sign-up iframe (that frame sets
+  grey text on green, which the owner found hard to read, and a page can't
+  restyle it); the Spotify iframe is transparent and borderless and drops to
   152px on phones (its compact card); `color-scheme` is never declared (it
-  paints an opaque canvas behind both iframes); below 48rem the sticky bar's
+  paints an opaque canvas behind the iframe); below 48rem the sticky bar's
   links fold behind a "menu" button; the leaves of `.nav-stem` are
   `aria-hidden` because the links above them go to the same places; a tap on
   the publication vine picks a leaf and never opens it (the title below is

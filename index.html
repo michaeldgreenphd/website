@@ -598,13 +598,10 @@
         }
         .cite-bar.partial { background: transparent; border-style: dashed; }
 
-        /* ----- Embeds (Substack subscribe, Spotify playlist) -------------- */
+        /* ----- Embed (Spotify playlist) ----------------------------------- */
         .embed-frame {
             width: 100%;
             max-width: 42rem;
-            border: 1px solid var(--line);
-            border-radius: 4px;
-            background: #fff;
         }
         /* The Spotify player paints its own rounded card and may not fill the
            iframe (compact layout on phones), so the frame itself stays
@@ -947,7 +944,20 @@
             main #blog, main #blog + section { border-top: 0; }
             main #blog + section { margin-top: 0; }
         }
-        #blog .embed-frame { margin-top: 0.7rem; }
+        /* A plain link, not Substack's sign-up frame: the frame sets grey text on
+           green, and a page can't restyle what's inside it */
+        .subscribe a {
+            display: inline-block;
+            padding: 0.75rem 1.3rem;
+            border-radius: 4px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        @media screen {
+            .subscribe a { color: var(--band); background: var(--text); text-decoration: none; }
+            .subscribe a:hover { text-decoration: underline; }
+        }
         .kicker { margin-bottom: 0.7rem; color: var(--text-2); }
         .blog-logo { display: block; max-width: 248px; }
         .blog-logo img { display: block; width: 100%; height: auto; }
@@ -1125,7 +1135,7 @@
         }
 
         /* ----- Print: one light column on paper. The running head, theme
-           switch and embeds are left off (each embed keeps its text link),
+           switch and the playlist player are left off (the player keeps its text link),
            the publication list prints open (the script below opens it for
            browsers without ::details-content), and each publication's link
            is printed after it. */
@@ -1186,7 +1196,7 @@
     <div class="page">
         <header class="masthead" id="top">
             <h1>Michael D. Green, PhD</h1>
-            <p class="role">Population health researcher · Postdoctoral Fellow, Johns&nbsp;Hopkins Bloomberg School of Public Health</p>
+            <p class="role">Postdoctoral Fellow, Johns&nbsp;Hopkins Bloomberg School of Public Health</p>
             <p class="lede">I am a United States based population health researcher focused on understanding how unequal treatment in healthcare leads to health inequities, and how to solve them.</p>
             <p class="id-links">
                 <a href="https://www.notbeinggreen.com" target="_blank" rel="noopener noreferrer">Not&nbsp;Being&nbsp;Green</a><span class="sep"> · </span>
@@ -1841,8 +1851,7 @@
                 </div>
 
                 <p class="fine">Get the latest posts delivered right to your inbox.</p>
-                <iframe class="embed-frame" src="https://www.notbeinggreen.com/embed" width="100%" height="320" title="Subscribe to Not Being Green" frameborder="0" scrolling="no" loading="lazy"></iframe>
-                <p class="meta embed-fallback"><a href="https://www.notbeinggreen.com/subscribe" target="_blank" rel="noopener noreferrer">or subscribe at notbeinggreen.com</a></p>
+                <p class="subscribe"><a href="https://www.notbeinggreen.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe at notbeinggreen.com</a></p>
                 </div>
             </section>
 
